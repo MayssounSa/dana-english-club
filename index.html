@@ -119,8 +119,8 @@
 .short-prompt{border:1px solid #c6dcd4;border-radius:18px;background:#f6fbf9;padding:16px;margin:15px 0}.question-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.question-row>div{min-width:0;flex:1}.short-prompt .question{margin:0;font-size:clamp(23px,4vw,30px)}.short-prompt p{margin:9px 0 0;font-size:18px;color:#42695c}.answer-cue{margin-top:14px;border-radius:10px;padding:9px 13px;font-size:19px;font-weight:700}.positive{background:#e1f4e7;color:#186040}.negative{background:#fce9e7;color:#943f44}.dialogue-question{display:block;font-size:clamp(20px,3vw,25px);line-height:1.5}.dialogue-answer{display:inline-block;border-radius:10px;padding:6px 10px;margin-top:7px;font-size:clamp(20px,3vw,24px)}.short-example{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 10px}.short-example p{grid-column:1/-1}@media(max-width:430px){.question-row{flex-wrap:wrap}.question-row .audio{margin-top:4px}.short-example .audio{font-size:13px;padding:8px}.short-prompt p{font-size:17px}}
 .account-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #d6e5dc;border-radius:16px;padding:12px 16px;margin:10px 0 15px;font-size:17px}.account-bar>small{color:#27644f;font-size:13px;margin-inline-start:auto}.account-bar button{min-height:40px;font-size:14px;padding:8px 14px}
 .enrol{max-width:570px;margin:24px auto;text-align:right;padding:clamp(20px,4vw,36px)}.enrol-icon{font-size:42px;text-align:center}.enrol h2{text-align:center;font-size:clamp(22px,4vw,30px);line-height:1.7}.enrol p{line-height:1.8}.enrol form{display:grid;gap:12px}.enrol label{font-weight:700;font-size:19px}.enrol input{font-family:inherit;width:100%;border:2px solid #b5d5c4;border-radius:12px;padding:14px;font-size:22px;background:white}.enrol button{width:100%;margin-top:10px}.enrol .privacy-note{font-size:14px;color:#52645b}.enrol #accountStatus{font-size:16px;color:#9f4b22;min-height:26px}.enrol [disabled]{opacity:.55}
-#accountArea{margin-bottom:12px}#app[hidden]{display:none}.admin-footer{margin-inline-start:10px;color:#226b52}
-</style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script></head><body><main><header><div class="brand"><span class="logo" aria-hidden="true">✿</span><div>English Bloom<small>Learn · Play · Grow</small></div></div><div class="star" id="stars">⭐ 0</div></header><div id="storageNotice" class="storage-notice" hidden dir="rtl">التخزين غير متاح. احفظي نسخة احتياطية قبل إغلاق الموقع.</div><div id="accountArea"></div><div id="app"><section class="panel" dir="rtl" lang="ar"><h2>جاري تحميل التمارين…</h2><p>إذا لم تظهر التمارين، أعيدي تحميل الصفحة.</p><button class="primary" onclick="location.reload()">إعادة التحميل · Reload</button><noscript><p>يجب فتح الموقع في متصفح يسمح بتشغيل JavaScript.</p></noscript></section></div><footer>English Bloom · Top Goal 1 <button id="soundToggle">🔊 Sound on · الصوت يعمل</button> <a class="admin-footer" href="admin.html">لوحة الإدارة</a></footer></main><div id="toast" class="toast" role="status" hidden></div><script>
+#accountArea{margin-bottom:12px}#app[hidden],#soundToggle[hidden]{display:none!important}.admin-footer{margin-inline-start:10px;color:#226b52}
+</style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script></head><body><main><header><div class="brand"><span class="logo" aria-hidden="true">✿</span><div>English Bloom<small>Learn · Play · Grow</small></div></div><div class="star" id="stars">⭐ 0</div></header><div id="storageNotice" class="storage-notice" hidden dir="rtl">التخزين غير متاح. احفظي نسخة احتياطية قبل إغلاق الموقع.</div><div id="accountArea"><section class="panel enrol" lang="ar" dir="rtl"><h2>جاري التحقق من حسابك…</h2><p>يرجى الانتظار. إذا طال الانتظار، أعيدي تحميل الصفحة.</p><noscript>يلزم تفعيل JavaScript لتسجيل الاسم وبدء التدريب.</noscript></section></div><div id="app" hidden inert><section class="panel" dir="rtl" lang="ar"><h2>جاري تحميل التمارين…</h2><p>إذا لم تظهر التمارين، أعيدي تحميل الصفحة.</p><button class="primary" onclick="location.reload()">إعادة التحميل · Reload</button><noscript><p>يجب فتح الموقع في متصفح يسمح بتشغيل JavaScript.</p></noscript></section></div><footer>English Bloom · Top Goal 1 <button id="soundToggle" hidden>🔊 Sound on · الصوت يعمل</button> <a class="admin-footer" href="admin.html">لوحة الإدارة</a></footer></main><div id="toast" class="toast" role="status" hidden></div><script>
 (function(){
 
 'use strict';
@@ -294,12 +294,11 @@ const queueKey=()=>cloudLearner?'english-bloom-events-v13:'+cloudLearner.user_id
 const uid=()=>crypto.randomUUID();
 function setAccountStatus(text){const n=document.getElementById('accountStatus');if(n)n.textContent=text}
 function accountForm(message=''){
- accountArea.innerHTML='<section class="panel enrol" lang="ar" dir="rtl"><div class="enrol-icon" aria-hidden="true">🌷</div><h2>أهلًا بك في English Bloom!</h2><p>اكتبي اسمك الأول أو اسمًا مستعارًا.</p><form id="enrolForm"><label for="alias">اسمك</label><input id="alias" name="alias" maxlength="40" required autocomplete="off" placeholder="مثال: دانا"><p class="privacy-note">لولي الأمر: بالبدء توافق على حفظ الاسم المستعار ونتائج التدريبات ومدة التفاعل للاطلاع عليها من إدارة الموقع. لا نطلب بريدًا إلكترونيًا أو كلمة مرور.</p><button class="primary" type="submit">ابدئي التعلّم · Start</button></form><button class="secondary" id="guestMode">التدريب دون تسجيل · Guest</button><p id="accountStatus" role="status">'+esc(message)+'</p></section>';
- app.hidden=true;
- document.getElementById('guestMode').addEventListener('click',()=>{localPut('english-bloom-guest','1');showGuest()});
+ accountArea.innerHTML='<section class="panel enrol" lang="ar" dir="rtl"><div class="enrol-icon" aria-hidden="true">🌷</div><h2>أهلًا بك في English Bloom!</h2><p>اكتبي اسمك الأول أو اسمًا مستعارًا لبدء التدريب.</p><form id="enrolForm"><label for="alias">اسمك</label><input id="alias" name="alias" maxlength="40" required autocomplete="off" placeholder="مثال: دانا"><p class="privacy-note">لولي الأمر: بالبدء توافق على حفظ الاسم المستعار ونتائج التدريبات ومدة التفاعل للاطلاع عليها من إدارة الموقع. لا نطلب بريدًا إلكترونيًا أو كلمة مرور.</p><button class="primary" type="submit">ابدئي التعلّم · Start</button></form><p id="accountStatus" role="status">'+esc(message)+'</p></section>';
+ app.hidden=true;app.inert=true;$('soundToggle').hidden=true;
  document.getElementById('enrolForm').addEventListener('submit',async e=>{
-  e.preventDefault();if(cloudBusy)return;const alias=document.getElementById('alias').value.trim();if(!alias||alias.length>40)return;
-  if(!cloudClient){setAccountStatus('الاتصال غير متاح الآن. يمكنك التدريب كضيفة.');return}
+  e.preventDefault();if(cloudBusy)return;const alias=document.getElementById('alias').value.trim();if(!alias||alias.length>40){setAccountStatus('يرجى إدخال اسم غير فارغ، لا يتجاوز 40 حرفًا.');return}
+  if(!cloudClient){setAccountStatus('الاتصال غير متاح الآن. تأكدي من الإنترنت وأعيدي تحميل الصفحة.');return}
   cloudBusy=true;const b=e.target.querySelector('button');b.disabled=true;setAccountStatus('جاري تجهيز حسابك…');
   try{
    const result=await cloudClient.functions.invoke('bloom-register-learner',{body:{alias,guardianConsent:true}});
@@ -307,27 +306,22 @@ function accountForm(message=''){
    const signed=await cloudClient.auth.setSession({access_token:result.data.access_token,refresh_token:result.data.refresh_token});
    if(signed.error||!signed.data.session)throw Error('session');
    await restoreLearner(signed.data.session.user.id);
-  }catch(err){setAccountStatus('تعذّر التسجيل الآن. حاولي مرة أخرى أو تابعي كضيفة.')}
+  }catch(err){setAccountStatus('تعذّر تسجيل الاسم الآن. تأكدي من الاتصال بالإنترنت ثم حاولي مرة أخرى.')}
   finally{cloudBusy=false;b.disabled=false}
  });
-}
-function showGuest(){
- accountArea.innerHTML='<div class="account-bar" dir="rtl"><span>🌱 التدريب كضيف — تقدمك محفوظ على الجهاز فقط</span><button id="openEnrol" class="secondary">تسجيل الاسم</button></div>';
- document.getElementById('openEnrol').addEventListener('click',()=>accountForm());
- app.hidden=false;
 }
 function showLearner(){
  accountArea.innerHTML='<div class="account-bar" dir="rtl"><span>🌷 أهلًا، <strong>'+esc(cloudLearner.alias)+'</strong></span><small id="syncStatus" role="status">متصلة · Connected</small><button class="secondary" id="accountInfo">حسابي</button></div>';
  document.getElementById('accountInfo').addEventListener('click',()=>{
   toast('يُحفظ حسابك على هذا المتصفح. عند تغيير الجهاز سيبدأ حساب جديد.');
  });
- app.hidden=false;
+ app.inert=false;app.hidden=false;$('soundToggle').hidden=false;
 }
 async function restoreLearner(user){
  const {data,error}=await cloudClient.from('bloom_learners').select('user_id,alias,code,active').eq('user_id',user).maybeSingle();
  if(error||!data||!data.active)throw Error('profile');
  cloudLearner=data;cloudSession=uid();
- // Separate storage for new learners. Previous V12 progress stays solely in the guest profile.
+ // Separate storage for new learners. Previous V12 progress is not imported.
  key='english-bloom-v13-local:'+data.user_id;store=fresh();storageOK=true;storageReadFailed=false;
  try{const raw=localStorage.getItem(key);if(raw)store=normalize(JSON.parse(raw))}catch{storageOK=false;storageReadFailed=true}
  try{const old=JSON.parse(localGet(queueKey())||'[]');cloudQueue=Array.isArray(old)?old.filter(x=>x.user_id===data.user_id):[]}catch{cloudQueue=[]}
@@ -367,7 +361,7 @@ function heartbeat(){
  flushCloud();
 }
 async function setupAnalytics(){
- if(!window.supabase?.createClient){accountForm('لم يُحمّل الاتصال. يمكنك التدريب دون تسجيل.');return}
+ if(!window.supabase?.createClient){accountForm('لم يُحمّل الاتصال. تأكدي من الإنترنت ثم أعيدي تحميل الصفحة.');return}
  try{
   cloudClient=window.supabase.createClient(BLOOM_CONFIG.url,BLOOM_CONFIG.key,{auth:{storageKey:'english-bloom-student-auth-v13',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   ['pointerdown','keydown','touchstart'].forEach(k=>document.addEventListener(k,()=>{lastInteraction=Date.now()},{passive:true}));
@@ -377,14 +371,10 @@ async function setupAnalytics(){
   if(session&&!error){
    try{await restoreLearner(session.user.id);return}catch{accountForm('تعذّر الوصول إلى حسابك. جرّبي إعادة تحميل الصفحة قبل إنشاء حساب جديد.');return}
   }
-  if(localGet('english-bloom-guest')==='1'){showGuest();return}
   accountForm();
- }catch{accountForm('تعذّر الاتصال. يمكنك التدريب دون تسجيل.')}
+ }catch{accountForm('تعذّر الاتصال. تأكدي من الإنترنت ثم أعيدي تحميل الصفحة.')}
 }
 
-home();
 window.addEventListener('DOMContentLoaded',setupAnalytics,{once:true});
 })();
-</script><script>
-(function(){var app=document.getElementById('app');if(app && !app.querySelector('.hero')){var h=app.querySelector('h2');if(h)h.textContent='تعذّر تحميل التمارين — أعيدي تحميل الصفحة';}})();
 </script></body></html>
