@@ -599,7 +599,96 @@ header{margin-bottom:15px}
 .hub-subheading{margin:3px 0;color:#456979;font-size:15px}
 @media(max-width:740px){.hub-columns,.hub-rules-list{grid-template-columns:1fr}.bloom-hub{gap:12px}.hub-section{padding:12px}.hub-welcome{padding:14px;gap:10px}.hub-welcome h1{font-size:23px}.hub-welcome p{font-size:13px}.hub-garden{padding:8px;gap:7px}.hub-garden strong{font-size:15px}.hub-garden small{font-size:12px}.hub-garden .hub-flower{font-size:22px}.hub-section-head h2{font-size:21px}}
 @media(max-width:390px){.hub-welcome{align-items:flex-start;flex-wrap:wrap}.hub-rules-entry{padding:10px;gap:8px}.hub-open-label{font-size:13px;padding:8px}.hub-row{gap:7px;padding:9px 7px;grid-template-columns:30px minmax(0,1fr) auto}.hub-row-main strong{font-size:16px}.hub-row-icon{min-width:30px;height:30px}.hub-row-cta{min-width:51px;font-size:13px;padding:7px}.hub-group-title h3{font-size:17px}}
-</style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script></head><body><main><header><div class="brand"><span class="logo" aria-hidden="true">✳</span><div>English Bloom<small lang="ar" dir="rtl">الصف الرابع الابتدائي</small></div></div><div class="star" id="stars">⭐ 0</div></header><div id="storageNotice" class="storage-notice" hidden dir="rtl">التخزين غير متاح. يفضل حفظ نسخة احتياطية قبل إغلاق الموقع.</div><div id="accountArea"><section class="panel enrol" lang="ar" dir="rtl"><h2>جاري التحقق من حسابك…</h2><p>يرجى الانتظار. إذا طال الانتظار، يرجى إعادة تحميل الصفحة.</p><noscript>يلزم تفعيل JavaScript لتسجيل الاسم وبدء التدريب.</noscript></section></div><nav id="mainNav" aria-label="التنقّل الرئيسي" dir="rtl" hidden inert><button type="button" data-nav="home"><span class="nav-icon" aria-hidden="true">🏠</span><span lang="ar">الرئيسية</span><small lang="en" dir="ltr">Home</small></button><button type="button" data-nav="rules"><span class="nav-icon" aria-hidden="true">📖</span><span lang="ar">القواعد</span><small lang="en" dir="ltr">Rules</small></button><button type="button" data-nav="practice"><span class="nav-icon" aria-hidden="true">🧩</span><span lang="ar">التدريبات</span><small lang="en" dir="ltr">Practice</small></button><button type="button" data-nav="progress"><span class="nav-icon" aria-hidden="true">🏅</span><span lang="ar">إنجازاتي</span><small lang="en" dir="ltr">Progress</small></button></nav><div id="app" hidden inert><section class="panel" dir="rtl" lang="ar"><h2>جاري تحميل التمارين…</h2><p>إذا لم تظهر التمارين، يرجى إعادة تحميل الصفحة.</p><button class="primary" onclick="location.reload()">إعادة التحميل · Reload</button><noscript><p>يجب فتح الموقع في متصفح يسمح بتشغيل JavaScript.</p></noscript></section></div><footer>English Bloom · Top Goal 1 <button id="soundToggle" hidden>🔊 Sound on · الصوت يعمل</button> <a class="admin-footer" href="admin.html">لوحة الإدارة</a></footer></main><div id="toast" class="toast" role="status" hidden></div><script>
+
+/* V22: an original botanical adventure map, with tangible milestone medals. */
+.bloom-adventure{--journey-ink:#183e43;--journey-muted:#486969;direction:rtl;display:grid;gap:16px;color:var(--journey-ink)}
+.journey-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#e2f6e9 0%,#eff9ee 60%,#fff7de 100%);border:1px solid #d0e7d6;border-radius:26px;padding:23px 25px;display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,.46fr);align-items:center;gap:14px;box-shadow:0 3px 12px #2f66530c}
+.journey-hero h1{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.4;color:#164a40;margin:0 0 4px}
+.journey-hero p{margin:0;font-size:15px;font-weight:650;color:#406b5d;line-height:1.7}
+.journey-hero .journey-next{font-size:17px;font-weight:800;margin-top:12px;display:flex;align-items:center;gap:8px}
+.journey-hero .primary{margin-top:11px;min-width:164px}
+.journey-hero-stat{position:relative;display:grid;gap:8px;text-align:center;justify-items:center;padding:12px 6px;color:#1c5b49}
+.journey-hero-stat .journey-orbit{width:122px;height:122px;display:grid;place-items:center;border-radius:50%;padding:9px;background:conic-gradient(#2a936c calc(var(--p)*1%),#dcebe0 0);box-shadow:0 5px 12px #20644a1a}
+.journey-orbit-core{display:grid;align-content:center;justify-items:center;width:100%;height:100%;border-radius:50%;background:#fff;border:1px solid #d9eee1}
+.journey-orbit-core strong{font-size:31px;font-weight:900;line-height:1.1;color:#215e4f;text-align:center}
+.journey-orbit-core small{font-size:13px;font-weight:800;color:#4b6d65}
+.journey-hero-stat>span{font-size:14px;font-weight:750;line-height:1.5}
+.journey-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.48fr);gap:16px;align-items:start}
+.journey-map{background:radial-gradient(ellipse at 12% 25%,#e7f6e566 0,transparent 42%),radial-gradient(ellipse at 90% 80%,#fff2d866 0,transparent 50%),#fcfefd;border:1px solid #dceae4;border-radius:24px;padding:20px 16px 25px;box-shadow:0 4px 16px #234c4009;overflow:hidden}
+.journey-map-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 14px}
+.journey-map-header h2,.journey-card h2{font-size:23px;color:#1a4946;font-weight:850;line-height:1.5;margin:0}
+.journey-map-header small{font-size:14px;color:#4b6967;font-weight:750}
+.journey-legend{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;font-weight:750;font-size:13px;color:#45645f;margin:0 0 18px;padding:8px 10px;border:1px solid #e5eee9;border-radius:12px;background:#ffffffb0}
+.journey-legend span{display:flex;align-items:center;gap:5px}
+.journey-dot{width:12px;height:12px;display:inline-block;border-radius:50%;border:1px solid #a7bab5;background:#f0f6f1}
+.journey-dot.done{background:#45996c;border-color:#2b7850}.journey-dot.active{background:#efba46;border-color:#b87d10}.journey-dot.new{background:#9ebbd6;border-color:#7697b6}
+.journey-trail{direction:ltr;display:flex;flex-direction:column;align-items:stretch;max-width:660px;margin:auto}
+.journey-station{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:14px;padding:5px 8px;min-width:0;width:100%;background:none;border:0;box-shadow:none;text-align:left;min-height:130px;color:#223d46}
+.journey-station:hover{background:#ffffff82;border:0;transform:none;box-shadow:none}
+.journey-station:focus-visible{outline:3px solid #2e80bb;outline-offset:2px;border-radius:16px}
+.journey-station .station-emblem{justify-self:center;grid-column:1;grid-row:1}
+.journey-station .station-copy{grid-column:2;grid-row:1;justify-self:start;direction:rtl;text-align:right}
+.journey-station.reverse .station-emblem{grid-column:2}.journey-station.reverse .station-copy{grid-column:1;justify-self:end}
+.station-emblem{--progress:0;width:116px;height:116px;position:relative;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--ring,#35916b) calc(var(--progress)*1%),#dce7e1 0);padding:8px;box-shadow:0 8px 18px #204a3820;isolation:isolate;flex:0 0 auto}
+.station-emblem::before{content:'';position:absolute;inset:3px;border:1px solid #fff9;border-radius:50%;pointer-events:none;z-index:1}
+.station-medal{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 26% 19%,#ffffffd9 0,transparent 43%),linear-gradient(145deg,var(--tint),var(--tone));border:2px solid var(--rim);box-shadow:inset 0 2px 0 #fff9,inset 0 -6px 0 #0000000a,0 2px 5px #213b3212}
+.station-symbol{font-size:43px;line-height:1;filter:drop-shadow(0 4px 2px #0002)}
+.station-index{position:absolute;left:-4px;bottom:-5px;background:#fff;border:1.5px solid var(--rim);min-width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#35524b;z-index:2;box-shadow:0 2px 4px #183e3820}
+.station-check{position:absolute;right:-3px;top:-2px;height:30px;width:30px;border:2px solid #fff;border-radius:50%;background:#237f53;display:grid;place-items:center;color:white;font-size:19px;font-weight:900;box-shadow:0 3px 5px #205d4020;z-index:2}
+.journey-station.is-next .station-emblem{box-shadow:0 0 0 5px #fff1bd,0 8px 23px #d6a52d52;--ring:#dba131}
+.journey-station.is-done .station-emblem{--ring:#2b9764}
+.station-copy{max-width:290px;min-width:0;display:flex;flex-direction:column;gap:5px;line-height:1.5;padding:2px}
+.station-copy strong{font-size:clamp(17px,2.4vw,23px);font-weight:850;color:#183e43;overflow-wrap:anywhere}
+.station-copy .station-topic{font-size:14px;color:#466866;font-weight:650;overflow-wrap:anywhere}
+.station-status{font-size:13px;font-weight:850;display:inline-flex;align-self:flex-start;color:#376780;background:#e9f2fc;border-radius:8px;padding:4px 9px;line-height:1.5;text-align:right}
+.station-status.active{color:#785809;background:#fff0bc}.station-status.done{color:#216341;background:#e1f4e5}
+.station-copy .station-progress-text{font-size:13px;font-weight:650;color:#56706d}
+.trail-connector{height:33px;width:50%;align-self:center;position:relative;pointer-events:none}
+.trail-connector::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom right,transparent calc(50% - 2px),#c0d8ca calc(50% - 1.5px),#c0d8ca calc(50% + 1.5px),transparent calc(50% + 2px));border-radius:50%}
+.trail-connector.reverse::before{background:linear-gradient(to bottom left,transparent calc(50% - 2px),#c0d8ca calc(50% - 1.5px),#c0d8ca calc(50% + 1.5px),transparent calc(50% + 2px))}
+.trail-connector.done::before{background:linear-gradient(to bottom right,transparent calc(50% - 2px),#74ba8e calc(50% - 1.5px),#74ba8e calc(50% + 1.5px),transparent calc(50% + 2px))}
+.trail-connector.done.reverse::before{background:linear-gradient(to bottom left,transparent calc(50% - 2px),#74ba8e calc(50% - 1.5px),#74ba8e calc(50% + 1.5px),transparent calc(50% + 2px))}
+.journey-aside{display:grid;gap:13px;align-content:start}
+.journey-card{background:#fff;border-radius:19px;border:1px solid #dce9e4;padding:16px;box-shadow:0 3px 10px #254e400a}
+.journey-card-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+.journey-card-heading span{font-size:14px;color:#4e6d61;font-weight:800}
+.journey-card .garden-heading{margin-bottom:4px}
+.journey-card .garden-link{margin-top:8px}
+.journey-card .bloom-garden{padding:10px;min-width:0;box-shadow:none}.journey-card .garden-landscape{min-height:100px;overflow:hidden}.journey-card .garden-plots{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.journey-card .garden-plot{min-width:0;max-width:100%}
+.journey-badge-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:start}
+.journey-mini-award{display:grid;justify-items:center;text-align:center;gap:4px;font-size:11px;font-weight:750;color:#3c5b58;line-height:1.45}
+.award-token{display:grid;place-items:center;width:58px;height:58px;border:3px solid #d99f34;border-radius:50%;background:radial-gradient(circle at 25% 20%,#fff9d8,#ffd47f);font-size:27px;box-shadow:inset 0 -4px 0 #d2972c20,0 4px 7px #845b1820}
+.award-token.waiting{background:linear-gradient(145deg,#f3f5f5,#e0e7e6);border-color:#c9d6d3;box-shadow:none;filter:saturate(.15);opacity:.83}
+.journey-card .secondary{width:100%;margin-top:10px;box-shadow:none}
+.journey-shortcuts{display:grid;gap:7px}.journey-shortcuts .hub-row{grid-template-columns:32px minmax(0,1fr) auto}
+.journey-shortcuts .hub-row-main strong{font-size:15px}
+.journey-stage{display:grid;gap:14px;direction:rtl}
+.stage-banner{display:flex;align-items:center;gap:16px;padding:18px;background:linear-gradient(120deg,var(--tint),#fff);border:1px solid var(--rim);border-radius:19px}
+.stage-banner .station-emblem{width:98px;height:98px}
+.stage-banner h1{font-size:clamp(25px,3.5vw,33px);margin:0;line-height:1.45;overflow-wrap:anywhere;color:#173e43}
+.stage-banner p{font-size:16px;color:#365b59;font-weight:700;margin:6px 0}
+.stage-banner-copy{min-width:0;flex:1}
+.stage-banner .hub-row-progress{height:8px;max-width:none;background:#ffffffb0}
+.stage-banner .hub-row-progress i{background:var(--rim)}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stage-top small{font-size:14px;font-weight:800;color:#416563}
+.stage-rules,.stage-activities{display:grid;gap:8px}
+.stage-rules .hub-row,.stage-activities .hub-row{min-height:65px}
+.stage-rules-title,.stage-activities-title{font-size:21px;color:#234b50;margin:0 0 8px;font-weight:850}
+.stage-complete-msg{display:flex;align-items:center;gap:10px;color:#216848;font-weight:800;background:#e8f7eb;padding:14px;border-radius:13px;line-height:1.5}
+.journey-awards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.journey-award-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:15px 9px;background:#fff;border:1px solid #e0ebe5;border-radius:16px;text-align:center;min-width:0}
+.journey-award-card.earned{border-color:#ecd5a0;background:#fffaf0}
+.journey-award-card .award-token{width:76px;height:76px;font-size:35px}
+.journey-award-card strong{font-size:17px;font-weight:850;color:#244b49;line-height:1.5;overflow-wrap:anywhere}
+.journey-award-card small{font-size:13px;line-height:1.6;color:#476764;overflow-wrap:anywhere}
+.journey-award-card .station-status{align-self:center}
+.journey-result-award{background:linear-gradient(135deg,#fff5d4,#e9f8ec);border:1px solid #e4d4a5;border-radius:16px;padding:12px;margin:12px 0;text-align:center;color:#235d43;font-size:20px;font-weight:850;line-height:1.6}
+@media(max-width:820px){.journey-layout{grid-template-columns:minmax(0,1fr)}.journey-aside{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-aside .journey-card:last-child{grid-column:1/-1}.journey-map{padding:17px 15px}.journey-hero{padding:18px}}
+@media(max-width:520px){.bloom-adventure{gap:12px}.journey-hero{grid-template-columns:minmax(0,1fr) 110px;gap:4px;padding:14px 12px;border-radius:19px}.journey-hero h1{font-size:26px}.journey-hero p{font-size:13px}.journey-hero .journey-next{font-size:15px}.journey-hero .primary{min-width:0;padding:10px 15px}.journey-hero-stat{padding:6px 0}.journey-hero-stat .journey-orbit{width:94px;height:94px;padding:7px}.journey-orbit-core strong{font-size:25px}.journey-orbit-core small,.journey-hero-stat>span{font-size:12px}.journey-map{padding:14px 7px 20px}.journey-map-header{padding:0 6px}.journey-map-header h2{font-size:21px}.journey-station{min-height:113px;gap:6px;padding:3px}.station-emblem{width:99px;height:99px;padding:7px}.station-symbol{font-size:36px}.station-copy{gap:4px}.station-copy strong{font-size:18px}.station-copy .station-topic{font-size:13px}.station-status{font-size:12px;padding:3px 6px}.station-copy .station-progress-text{font-size:12px}.trail-connector{height:25px}.journey-aside{grid-template-columns:1fr}.journey-aside .journey-card:last-child{grid-column:auto}.journey-awards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-banner{padding:12px;gap:9px}.stage-banner .station-emblem{width:82px;height:82px}.stage-banner .station-symbol{font-size:29px}.stage-banner h1{font-size:23px}.stage-banner p{font-size:14px}.stage-top small{font-size:13px}}
+@media(max-width:360px){.journey-hero{grid-template-columns:1fr}.journey-hero-stat{display:flex;justify-content:center}.journey-hero-stat .journey-orbit{width:78px;height:78px}.journey-station .station-emblem{width:85px;height:85px}.station-symbol{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){.journey-station.is-next .station-emblem{animation:stationGlow 3s ease-in-out infinite}@keyframes stationGlow{0%,100%{box-shadow:0 0 0 4px #fff0c5,0 8px 23px #d6a52d45}50%{box-shadow:0 0 0 8px #fff2ca88,0 8px 25px #d6a52d60}}.journey-station:active .station-medal{transform:scale(.96);transition:transform .1s}}
+</style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script></head><body><main><header><div class="brand"><span class="logo" aria-hidden="true">✳</span><div>English Bloom<small lang="ar" dir="rtl">الصف الرابع الابتدائي</small></div></div><div class="star" id="stars">⭐ 0</div></header><div id="storageNotice" class="storage-notice" hidden dir="rtl">التخزين غير متاح. يفضل حفظ نسخة احتياطية قبل إغلاق الموقع.</div><div id="accountArea"><section class="panel enrol" lang="ar" dir="rtl"><h2>جاري التحقق من حسابك…</h2><p>يرجى الانتظار. إذا طال الانتظار، يرجى إعادة تحميل الصفحة.</p><noscript>يلزم تفعيل JavaScript لتسجيل الاسم وبدء التدريب.</noscript></section></div><nav id="mainNav" aria-label="التنقّل الرئيسي" dir="rtl" hidden inert><button type="button" data-nav="home"><span class="nav-icon" aria-hidden="true">🧭</span><span lang="ar">رحلتي</span><small lang="en" dir="ltr">Journey</small></button><button type="button" data-nav="rules"><span class="nav-icon" aria-hidden="true">📖</span><span lang="ar">القواعد</span><small lang="en" dir="ltr">Rules</small></button><button type="button" data-nav="practice"><span class="nav-icon" aria-hidden="true">🧩</span><span lang="ar">التدريبات</span><small lang="en" dir="ltr">Practice</small></button><button type="button" data-nav="progress"><span class="nav-icon" aria-hidden="true">🏅</span><span lang="ar">إنجازاتي</span><small lang="en" dir="ltr">Progress</small></button></nav><div id="app" hidden inert><section class="panel" dir="rtl" lang="ar"><h2>جاري تحميل التمارين…</h2><p>إذا لم تظهر التمارين، يرجى إعادة تحميل الصفحة.</p><button class="primary" onclick="location.reload()">إعادة التحميل · Reload</button><noscript><p>يجب فتح الموقع في متصفح يسمح بتشغيل JavaScript.</p></noscript></section></div><footer>English Bloom · Top Goal 1 <button id="soundToggle" hidden>🔊 Sound on · الصوت يعمل</button> <a class="admin-footer" href="admin.html">لوحة الإدارة</a></footer></main><div id="toast" class="toast" role="status" hidden></div><script>
 (function(){
 
 'use strict';
@@ -654,11 +743,11 @@ const specialNames={mistakes:'Learn from mistakes',daily:'Daily challenge',liste
 const names=id=>modes[id]?.title||specialNames[id]||id;
 const $=id=>document.getElementById(id);
 const app=$('app');let key='dana-question-club-v1';
-const fresh=()=>({stars:0,done:{},runs:{},sound:true,achievements:{},history:[],stats:{},errors:{},writing:[],days:{},seenLessons:{}});
+const fresh=()=>({stars:0,done:{},runs:{},sound:true,achievements:{},history:[],stats:{},errors:{},writing:[],days:{},seenLessons:{},bloomJourney:{streak:0,best:0}});
 function normalize(x){
  let a={...fresh(),...x};
  const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
- for(const k of ['done','runs','achievements','stats','errors','days','seenLessons'])if(!object(a[k]))a[k]={};
+ for(const k of ['done','runs','achievements','stats','errors','days','seenLessons','bloomJourney'])if(!object(a[k]))a[k]={};
  for(const [k,v] of Object.entries(a.done))if(!Array.isArray(v))a.done[k]=[];
  for(const [k,v] of Object.entries(a.runs)){
   if(!object(v)||!Array.isArray(v.ids)||!Number.isInteger(v.index)||v.index<0){delete a.runs[k];continue;}
@@ -750,7 +839,7 @@ function tile(id){
 let screen='home',mode='',run=null,lessonKeys=[],lessonIndex=0,lessonMode=null,quizChoice=-1;
 function homeSection(ar,en){return '<div class="home-section-title" dir="rtl"><h2 lang="ar">'+esc(ar)+'</h2><span lang="en" dir="ltr">'+esc(en)+'</span></div>'}
 function syncMainNav(){
- const current=screen==='home'?'home':screen==='rules'||screen==='lesson'&&!lessonMode?'rules':['achievements','dashboard'].includes(screen)?'progress':'practice';
+ const current=screen==='home'||screen==='stage'||journeyContext&&['play','lesson','result'].includes(screen)?'home':screen==='rules'||screen==='lesson'&&!lessonMode?'rules':['achievements','dashboard','badges'].includes(screen)?'progress':'practice';
  for(const b of $('mainNav')?.querySelectorAll('[data-nav]')||[]){const active=b.dataset.nav===current;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
 }
 
@@ -791,20 +880,22 @@ function hubActivities(){
  return '<div class="hub-practice">'+(active.length?hubGroup(active,'active','تدريبات لم تكتمل','لا توجد تدريبات غير مكتملة.'):'')+'<div class="hub-columns">'+hubGroup(waiting,'new','تدريبات لم تبدأ','رائع! بدأت جميع التدريبات.')+hubGroup(done,'done','✓ تدريبات أنجزتها','ستظهر هنا تدريباتك بعد إكمالها.')+'</div>'+hubReview()+'</div>';
 }
 function practice(){
- screen='practice';stopAudio();
+ journeyContext=null;screen='practice';stopAudio();
  const n=hubExerciseIds.filter(id=>hubExerciseState(id).status==='done').length;
  setScreen('<div class="bloom-hub" dir="rtl"><section class="hub-section"><div class="hub-section-head"><h2 lang="ar">التدريبات</h2><small lang="ar">'+n+' مكتملة</small></div>'+hubActivities()+'</section></div>');save();
 }
 function rulesCatalog(){
- screen='rules';stopAudio();
+ journeyContext=null;screen='rules';stopAudio();
  const keys=Object.keys(cards8),reviewed=keys.filter(k=>store.seenLessons[k]).length;
  setScreen('<div class="bloom-hub" dir="rtl"><section class="hub-section"><div class="hub-section-head"><h2 lang="ar">شرح القواعد</h2><small dir="rtl">'+reviewed+' من '+keys.length+' تمت مراجعتها</small></div><div class="hub-rules-list">'+keys.map((k,i)=>{const seen=!!store.seenLessons[k];return '<button type="button" class="hub-row '+(seen?'done':'new')+'" data-action="rule:'+k+'"><span class="hub-row-icon" aria-hidden="true">'+(seen?'✓':i+1)+'</span><span class="hub-row-main"><strong lang="ar">'+esc(easyLessons[k].title)+'</strong><span class="hub-en" dir="ltr" lang="en">'+esc(cards8[k][0])+'</span><span class="hub-status" lang="ar">'+(seen?'تمت المراجعة':'لم تتم المراجعة')+'</span></span><span class="hub-row-cta">شرح<small lang="en">Learn</small></span></button>'}).join('')+'</div></section></div>');save();
 }
 function openRule(k){
- if(!cards8[k])return;
+ journeyContext=null;if(!cards8[k])return;
  track('activity_start','learn');lessonKeys=Object.keys(cards8);lessonIndex=lessonKeys.indexOf(k);lessonMode=null;quizChoice=-1;showLesson();
 }
 function backToSection(){
+ if(screen==='stage'||screen==='badges'){home();return}
+ if(journeyContext&&['lesson','play','result','empty'].includes(screen)){journeyStageScreen(journeyContext);return}
  if(screen==='dashboard'){achievements();return}
  if(screen==='lesson'&&!lessonMode){rulesCatalog();return}
  if(screen==='practice'||screen==='achievements'||screen==='rules'){home();return}
@@ -835,11 +926,113 @@ function gardenCard(stars,full=false,onboarding=false){
  return '<section class="bloom-garden '+(full?'garden-full':'garden-preview')+(onboarding?' garden-onboarding':'')+'" dir="rtl"><div class="garden-heading"><div><h2 lang="ar">'+(onboarding?'حديقة التعلّم':'حديقتي')+'</h2><span lang="en" dir="ltr">My garden</span></div><div class="garden-count"><span class="tiny-flower" aria-hidden="true">✿</span><strong>'+count+'</strong></div></div><div class="garden-landscape" role="img" aria-label="'+esc('الحديقة: '+count+'، ونبتة في انتظار الزهرة القادمة')+'"><div class="garden-plots" aria-hidden="true">'+plants+'</div></div>'+(g.flowers>limit?'<p class="garden-preview-note" lang="ar">آخر '+visible+' زهور من مجموع '+g.flowers+'</p>':'')+'<div class="garden-goal"><div class="garden-goal-top"><strong lang="ar">'+(onboarding?'الهدف الأول':'الزهرة القادمة')+'</strong><span lang="ar">متبقي '+remaining+'</span></div><div class="garden-progress" role="progressbar" aria-label="النجوم نحو الزهرة القادمة" aria-valuemin="0" aria-valuemax="20" aria-valuenow="'+g.toward+'"><i style="width:'+(g.toward*5)+'%"></i></div><div class="garden-goal-bottom"><small lang="ar">كل 20 نجمة = زهرة</small><bdi dir="ltr">'+g.toward+' / 20</bdi></div></div>'+(!full&&!onboarding?'<div class="garden-link">'+button('View garden','عرض الحديقة','dashboard','secondary')+'</div>':'')+'</section>';
 }
 
+
+// All stages point to stable existing rule and activity IDs; progress comes from the learner's saved record.
+const journeyStages=[
+ {id:'questions',title:'بوابة الأسئلة',topic:'تكوين الأسئلة',icon:'🗝️',award:'مفتاح الأسئلة',tint:'#e1f7cc',tone:'#a6d98e',rim:'#78b36d',rules:['often','simple'],activities:['book','extra']},
+ {id:'help',title:'جسر المساعدة',topic:'الطلب وعرض المساعدة',icon:'🤝',award:'بطل المساعدة',tint:'#d1edff',tone:'#92c6e8',rim:'#68a8cd',rules:['can'],activities:['canbook']},
+ {id:'now',title:'ساعة الزمن',topic:'كل يوم أم الآن؟',icon:'⏰',award:'مستكشف الزمن',tint:'#fff1bf',tone:'#f3d072',rim:'#d2a33c',rules:['continuous','present'],activities:['present']},
+ {id:'ownership',title:'جزيرة الملكية',topic:'mine · yours · hers',icon:'🎒',award:'كنز الملكية',tint:'#eaddff',tone:'#c1a9e9',rim:'#a589cf',rules:['poss'],activities:['poss','picturematch']},
+ {id:'past',title:'رحلة إلى الماضي',topic:'الأسئلة والإجابات بـ Did',icon:'🧭',award:'رحّالة الماضي',tint:'#ffe5cb',tone:'#f3b690',rim:'#cc956e',rules:['did','shortpast'],activities:['past','didbook','shortpast']},
+ {id:'verbs',title:'ورشة الأفعال',topic:'أفعال الماضي وجمله',icon:'🛠️',award:'صانع الجمل',tint:'#c9f0e7',tone:'#8acbb7',rim:'#67ae9d',rules:['verbs','pastorder'],activities:['verbs','sortverbs','pastorder','correctpast']},
+ {id:'words',title:'محقق الكلمات',topic:'الأفعال والأسماء',icon:'🔍',award:'محقق الكلمات',tint:'#fbe0ec',tone:'#e9a6c1',rim:'#cc83a1',rules:['wordwork'],activities:['wordwork']},
+ {id:'challenge',title:'التحدي الكبير',topic:'مراجعة شاملة',icon:'🏆',award:'نجم English Bloom',tint:'#fff2b9',tone:'#ecc66c',rim:'#c9a64e',rules:[],activities:['final']}
+];
+let journeyContext=null;
+const journeyStage=id=>journeyStages.find(s=>s.id===id);
+function journeyProgress(s){
+ const completed=s.activities.filter(id=>Number(store.achievements[id]?.count)>0).length;
+ const total=s.activities.length;
+ const active=s.activities.some(id=>hubExerciseState(id).status==='active');
+ const reviewed=s.rules.filter(k=>!!store.seenLessons[k]).length;
+ return {completed,total,active,reviewed,percent:Math.round(100*completed/total),done:completed===total};
+}
+function journeyRecommended(){
+ const incomplete=journeyStages.filter(s=>!journeyProgress(s).done);
+ const active=incomplete.filter(s=>journeyProgress(s).active).sort((a,b)=>Math.max(...b.activities.map(id=>hubExerciseState(id).latest))-Math.max(...a.activities.map(id=>hubExerciseState(id).latest)));
+ return active[0]||incomplete[0]||null;
+}
+function journeyStyle(s){return '--tint:'+s.tint+';--tone:'+s.tone+';--rim:'+s.rim}
+function journeyMedal(s,p){
+ return '<span class="station-emblem" style="'+journeyStyle(s)+';--progress:'+p.percent+'"><span class="station-medal"><span class="station-symbol" aria-hidden="true">'+s.icon+'</span></span><span class="station-index" aria-hidden="true">'+(journeyStages.indexOf(s)+1)+'</span>'+(p.done?'<span class="station-check" aria-hidden="true">✓</span>':'')+'</span>';
+}
+function journeyMap(){
+ const next=journeyRecommended();
+ return '<section class="journey-map"><div class="journey-map-header"><h2 lang="ar">خريطة الرحلة</h2><small lang="ar">8 محطات</small></div><div class="journey-legend" dir="rtl"><span><i class="journey-dot done"></i>مكتملة</span><span><i class="journey-dot active"></i>المرحلة التالية</span><span><i class="journey-dot new"></i>متاحة</span></div><div class="journey-trail">'+journeyStages.map((s,i)=>{
+   const p=journeyProgress(s),current=next?.id===s.id,st=p.done?'done':current||p.active?'active':'new',label=p.done?'✓ مكتملة':current?'المرحلة التالية':p.active?'قيد التدريب':'مرحلة متاحة';
+   return (i?'<div class="trail-connector '+(i%2===0?'reverse ':'')+(journeyProgress(journeyStages[i-1]).done?'done':'')+'" aria-hidden="true"></div>':'')+
+     '<button type="button" class="journey-station '+(i%2?'reverse ':'')+(p.done?'is-done ':'')+(current?'is-next':'')+'" data-stage="'+s.id+'" data-action="journeyStage:'+s.id+'">'+journeyMedal(s,p)+'<span class="station-copy" lang="ar"><strong>'+esc(s.title)+'</strong><span class="station-topic">'+mixed(s.topic)+'</span><span class="station-progress-text">'+'تمارين مكتملة: '+p.completed+' / '+p.total+'</span><span class="station-status '+st+'">'+label+'</span></span></button>';
+ }).join('')+'</div></section>';
+}
+function journeyDayNumber(value){const d=new Date(value);return Number.isNaN(d.getTime())?null:Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;}
+function journeyLongestDays(){
+ const days=[...new Set(store.history.map(x=>journeyDayNumber(x.date)).filter(x=>x!==null))].sort((a,b)=>a-b);
+ let best=0,streak=0,prev=null;
+ for(const day of days){streak=prev!==null&&day===prev+1?streak+1:1;best=Math.max(best,streak);prev=day;}
+ return best;
+}
+function journeyAwards(){
+ const n=permanent.filter(id=>Number(store.achievements[id]?.count)>0).length;
+ const base=[
+ {id:'first',icon:'🌱',name:'الانطلاقة الأولى',desc:'أكمل تمرينا أساسيا',earned:n>0},
+ {id:'focus',icon:'🎯',name:'بطل الدقة',desc:'10 إجابات صحيحة متتالية من أول محاولة دون تلميح',earned:Number(store.bloomJourney?.best)||0},
+ {id:'days',icon:'📅',name:'المثابر',desc:'أكمل تدريبا في 3 أيام متتالية',earned:journeyLongestDays()>=3},
+ {id:'listen',icon:'🎧',name:'المستمع الماهر',desc:'أكمل تدريب الاستماع',earned:Number(store.achievements.listening?.count)>0},
+ {id:'garden',icon:'🌷',name:'صانع الحديقة',desc:'اجمع 100 نجمة',earned:store.stars>=100},
+ {id:'all',icon:'👑',name:'بطل الرحلة',desc:'أكمل المحطات الثماني',earned:journeyStages.every(s=>journeyProgress(s).done)}
+ ];
+ base[1].earned=base[1].earned>=10;
+ return [...base,...journeyStages.map(s=>({id:s.id,icon:s.icon,name:s.award,desc:'أكمل تمارين '+s.title,earned:journeyProgress(s).done}))];
+}
+function journeyObserveAnswer(ok,first,hint){
+ // New accuracy streaks are earned from real future answers, not reconstructed from aggregate history.
+ const j=store.bloomJourney||(store.bloomJourney={streak:0,best:0});
+ j.streak=ok&&first&&!hint?(Math.max(0,Number(j.streak)||0)+1):0;
+ j.best=Math.max(0,Number(j.best)||0,j.streak);
+}
+function journeyAwardToken(a){return '<span class="award-token '+(a.earned?'earned':'waiting')+'" aria-hidden="true">'+a.icon+'</span>'}
+function journeyAwardsCard(){
+ const all=journeyAwards(),earned=all.filter(a=>a.earned),preview=[...earned,...all.filter(a=>!a.earned)].slice(0,3);
+ return '<section class="journey-card"><div class="journey-card-heading"><h2 lang="ar">أوسمتي</h2><span dir="ltr">'+earned.length+' / '+all.length+'</span></div><div class="journey-badge-preview">'+preview.map(a=>'<div class="journey-mini-award">'+journeyAwardToken(a)+'<span lang="ar">'+esc(a.name)+'</span>'+(a.earned?'<span aria-label="تم الحصول على الوسام">✓</span>':'')+'</div>').join('')+'</div>'+button('My badges','عرض جميع الأوسمة','journeyAwards','secondary')+'</section>';
+}
+function journeyAwardsScreen(){
+ journeyContext=null;screen='badges';stopAudio();
+ const all=journeyAwards(),earned=all.filter(a=>a.earned).length;
+ setScreen('<div class="bloom-adventure"><section class="journey-card"><div class="stage-top">'+button('← Back','رجوع','home','compact')+'<h2 lang="ar">أوسمتي</h2><small dir="ltr">'+earned+' / '+all.length+'</small></div><div class="journey-awards-grid" style="margin-top:14px">'+all.map(a=>'<article class="journey-award-card '+(a.earned?'earned':'')+'">'+journeyAwardToken(a)+'<strong lang="ar">'+esc(a.name)+'</strong><small lang="ar">'+esc(a.desc)+'</small><span class="station-status '+(a.earned?'done':'new')+'">'+(a.earned?'✓ حصلت عليه':'لم تحصل عليه بعد')+'</span></article>').join('')+'</div></section></div>');save();
+}
+function journeyShortcuts(){
+ return '<section class="journey-card"><div class="journey-card-heading"><h2 lang="ar">تحديات إضافية</h2></div><div class="journey-shortcuts">'+['daily','listening','writing'].map(id=>hubActivityRow(hubExerciseState(id))).join('')+hubReview()+'</div></section>';
+}
 function home(){
- screen='home';stopAudio();
- const keys=Object.keys(cards8),reviewed=keys.filter(k=>store.seenLessons[k]).length;
- const complete=permanent.filter(id=>store.achievements[id]?.count).length,g=gardenInfo(store.stars);
- setScreen('<div class="bloom-hub" dir="rtl"><section class="hub-welcome"><div><h1 lang="ar">الإنجليزية خطوة بخطوة</h1><p lang="ar">الصف الرابع الابتدائي · <bdi lang="en" dir="ltr">Top Goal 1</bdi></p></div><button class="hub-garden" type="button" data-action="dashboard"><span class="hub-flower" aria-hidden="true">🌷</span><span><strong lang="ar">حديقتي · My garden</strong><small lang="ar">'+g.flowers+' زهرة · '+g.remaining+' نجمة للزهرة القادمة</small></span></button></section><section class="hub-section"><div class="hub-section-head"><h2 lang="ar">شرح القواعد</h2><small lang="ar">'+reviewed+' من '+keys.length+' تمت مراجعتها</small></div><button class="hub-rules-entry" type="button" data-action="rules"><span class="hub-rule-icon" aria-hidden="true">📖</span><span class="hub-entry-main"><strong lang="ar">تعلّم القواعد</strong><small lang="ar">شرح بسيط وأمثلة مسموعة</small></span><span class="hub-open-label">عرض القواعد<small lang="en">Learn rules</small></span></button></section><section class="hub-section"><div class="hub-section-head"><h2 lang="ar">التدريبات</h2><small lang="ar">'+complete+' من '+permanent.length+' من التمارين الأساسية مكتملة</small></div>'+hubActivities()+'</section></div>');save();
+ journeyContext=null;screen='home';stopAudio();
+ const next=journeyRecommended(),complete=journeyStages.filter(s=>journeyProgress(s).done).length,c=permanent.filter(id=>Number(store.achievements[id]?.count)>0).length;
+ const progress=Math.round(100*complete/journeyStages.length);
+ setScreen('<div class="bloom-adventure" dir="rtl"><section class="journey-hero"><div><h1 lang="ar">رحلتي مع الإنجليزية</h1><p lang="ar">الصف الرابع الابتدائي · <bdi lang="en" dir="ltr">Top Goal 1</bdi></p><div class="journey-next" lang="ar">'+(next?'🌱 '+esc(next.title):'🏆 أكملت جميع المحطات!')+'</div>'+button(next?'Continue adventure':'Review the journey',next?'متابعة الرحلة':'مراجعة الرحلة',next?'journeyStage:'+next.id:'practice','primary')+'</div><div class="journey-hero-stat"><div class="journey-orbit" style="--p:'+progress+'" role="progressbar" aria-label="المحطات المكتملة" aria-valuemin="0" aria-valuemax="'+journeyStages.length+'" aria-valuenow="'+complete+'"><div class="journey-orbit-core"><strong dir="ltr">'+complete+'/'+journeyStages.length+'</strong><small>محطات مكتملة</small></div></div><span>'+c+' من '+permanent.length+' تمارين أساسية</span></div></section><div class="journey-layout">'+journeyMap()+'<aside class="journey-aside">'+journeyAwardsCard()+'<div class="journey-card">'+gardenCard(store.stars)+'</div>'+journeyShortcuts()+'</aside></div></div>');save();
+}
+function journeyStageScreen(id){
+ const s=journeyStage(id);if(!s){home();return}
+ journeyContext=id;screen='stage';stopAudio();
+ const p=journeyProgress(s),index=journeyStages.indexOf(s),following=journeyStages[index+1];
+ const lessons=s.rules.map(k=>{const seen=!!store.seenLessons[k];return '<button type="button" class="hub-row '+(seen?'done':'new')+'" data-action="journeyRule:'+k+'"><span class="hub-row-icon" aria-hidden="true">'+(seen?'✓':'📖')+'</span><span class="hub-row-main"><strong lang="ar">'+esc(easyLessons[k].title)+'</strong><span class="hub-en" dir="ltr" lang="en">'+esc(cards8[k][0])+'</span><span class="hub-status" lang="ar">'+(seen?'تمت المراجعة':'شرح وأمثلة مسموعة')+'</span></span><span class="hub-row-cta">شرح<small lang="en">Learn</small></span></button>'}).join('');
+ const rows=s.activities.map(id=>hubActivityRow(hubExerciseState(id))).join('');
+ setScreen('<section class="panel journey-stage" dir="rtl"><div class="stage-top">'+button('← Map','الخريطة','home','compact')+'<small lang="ar">المحطة '+(index+1)+' من '+journeyStages.length+'</small></div><div class="stage-banner" style="'+journeyStyle(s)+'">'+journeyMedal(s,p)+'<div class="stage-banner-copy"><h1 lang="ar">'+esc(s.title)+'</h1><p lang="ar">'+'تمارين مكتملة: '+p.completed+' / '+p.total+'</p><div class="hub-row-progress" role="progressbar" aria-label="تقدم المحطة" aria-valuemin="0" aria-valuemax="'+p.total+'" aria-valuenow="'+p.completed+'"><i style="width:'+p.percent+'%"></i></div></div></div>'+(p.done?'<div class="stage-complete-msg" lang="ar">🏅 اكتملت المحطة! حصلت على وسام '+esc(s.award)+'.</div>':'')+(lessons?'<div><h2 class="stage-rules-title" lang="ar">📖 تعلّم القواعد</h2><div class="stage-rules">'+lessons+'</div></div>':'')+'<div><h2 class="stage-activities-title" lang="ar">🎮 العب وتدرّب</h2><div class="stage-activities">'+rows+'</div></div>'+(p.done?button(following?'Next station':'View badges',following?'المحطة التالية':'عرض الأوسمة',following?'journeyStage:'+following.id:'journeyAwards','primary'):'')+'</section>');save();
+}
+function journeyRule(k){
+ const s=journeyStage(journeyContext);
+ if(!s?.rules.includes(k)){openRule(k);return;}
+ track('activity_start','learn');lessonKeys=s.rules.slice();lessonIndex=lessonKeys.indexOf(k);lessonMode=null;quizChoice=-1;showLesson();
+}
+function journeyAfterResult(){
+ const s=journeyStage(journeyContext);if(!s){home();return;}
+ const p=journeyProgress(s);if(!p.done){journeyStageScreen(s.id);return;}
+ const next=journeyStages.slice(journeyStages.indexOf(s)+1).find(a=>!journeyProgress(a).done)||journeyRecommended();
+ if(next)journeyStageScreen(next.id);else home();
+}
+function journeyResultMessage(){
+ const s=journeyStage(journeyContext);
+ if(!s)return '';
+ const p=journeyProgress(s);
+ return p.done?'<div class="journey-result-award" lang="ar">🏅 اكتملت محطتك!<br>وسام '+esc(s.award)+'</div>':'<div class="journey-result-award" lang="ar">🌱 تقدمت في رحلتك!<br>'+'تمارين مكتملة: '+p.completed+' / '+p.total+'</div>';
 }
 function lesson(id){track('activity_start',id);let map={past:'did',canbook:'can',correctpast:'pastorder',sortverbs:'verbs',picturematch:'poss',didbook:'did'};let k=map[id]||id;lessonKeys=id==='learn'?Object.keys(cards8):cards8[k]?[k]:[...new Set(modes[id].data.map(q=>q.type).filter(t=>cards8[t]))];if(!lessonKeys.length){start(id);return}lessonIndex=0;lessonMode=id==='learn'?null:id;quizChoice=-1;showLesson()}
 
@@ -897,18 +1090,18 @@ function render(scroll=true){screen='play';run.lastActivity=Date.now();const q=c
  let hintText=rules[q.type]?.ar||'يأتي الفاعل أولًا، ثم الفعل المناسب.';
  setScreen('<section class="panel play">'+screenHeader(names(mode),titles[mode][1])+'<div class="progress-label"><span>Question '+(run.index+1)+' / '+n+'</span><span dir="rtl">السؤال '+(run.index+1)+' من '+n+'</span></div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+(run.index+(good?1:0))+'"><span style="width:'+((run.index+(good?1:0))/n*100)+'%"></span></div>'+title(heading,ar)+(!q.choice?note('ترتيب الكلمات من اليسار إلى اليمين بالسحب أو الضغط، ثم الضغط على «تحقّق».'):q.shortCue?note('قراءة السؤال واختيار الإجابة القصيرة حسب المطلوب: نعم أو لا.') :sorting?note('السحب إلى المجموعة المناسبة أو الضغط عليها.'):mode==='listening'?note('الضغط على زر الاستماع، ثم اختيار الجملة المسموعة.'):note(q.owner==='correctpast'?'المطلوب: نفي النشاط الأول ثم إثبات النشاط الموجود بين القوسين.':q.owner==='poss'||q.owner==='picturematch'?'اختيار ضمير الملكية الذي يوضح صاحب الشيء.':q.owner==='verbs'?'اختيار صيغة الفعل المناسبة. انتبه إلى كلمة الزمن و Did أو didn’t.':q.owner==='present'?'اختيار صيغة الفعل المناسبة: عادة متكررة أم شيء يحدث الآن؟':'اختيار الكلمة أو الإجابة التي تكمل الجملة.'))+choiceUI+(run.hint&&!good?note(hintText):'')+'<div class="feedback '+(good?'success':bad?'error':'')+'" role="status" dir="rtl" lang="ar">'+(good?'إجابة رائعة! ⭐':bad?'ليست الإجابة الصحيحة بعد؛ يمكن المحاولة مرة أخرى.':'')+'</div>'+(q.choice&&run.feedback&&mode!=='listening'?note(q.explain):'')+(good?button(run.index===n-1?'See results':'Next question',run.index===n-1?'عرض النتيجة':'السؤال التالي','next','primary'):!q.choice?button('Check my answer','تحقّق من الإجابة','check','primary',run.selected.length!==q.words.length):'')+'</section>',scroll);save()}
 function sourceKey(q){return q.source||(permanent.includes(mode)?mode+'|'+q.id:null)}
-function submit(ok){if(run.answered)return;const q=current(),k=sourceKey(q);track('answer',mode,String(q.id),{correct:!!ok,attempt_number:Math.min(100,run.attempts+1)});if(run.attempts===0&&!run.hint&&permanent.includes(mode)){let a=store.stats[mode]||{total:0,first:0};a.total++;if(ok)a.first++;store.stats[mode]=a}else if(run.attempts===0&&run.hint&&permanent.includes(mode)){let a=store.stats[mode]||{total:0,first:0};a.total++;store.stats[mode]=a}
- if(!ok){run.attempts++;if(!run.missed.includes(q.id))run.missed.push(q.id);if(k)store.errors[k]={mode:q.owner,id: qMap[k]?.id||q.id};run.feedback='bad';render(false);return}
+function submit(ok){if(run.answered)return;journeyObserveAnswer(ok,run.attempts===0,!!run.hint);const q=current(),k=sourceKey(q);track('answer',mode,String(q.id),{correct:!!ok,attempt_number:Math.min(100,run.attempts+1)});if(run.attempts===0&&!run.hint&&permanent.includes(mode)){let a=store.stats[mode]||{total:0,first:0};a.total++;if(ok)a.first++;store.stats[mode]=a}else if(run.attempts===0&&run.hint&&permanent.includes(mode)){let a=store.stats[mode]||{total:0,first:0};a.total++;store.stats[mode]=a}
+ if(!ok){run.attempts++;if(!run.missed.includes(q.id))run.missed.push(q.id);if(k)store.errors[k]={mode:q.owner,id: qMap[k]?.id||q.id};run.feedback='bad';render(false);save();return}
  if(run.attempts===0&&!run.hint)run.first++;if(permanent.includes(mode)){let d=store.done[mode]||[];if(!d.includes(q.id))d.push(q.id);store.done[mode]=d}if(k&&(mode==='mistakes'||run.attempts===0&&!run.hint))delete store.errors[k];store.stars++;run.answered=true;run.feedback='good';if(run.index===run.ids.length-1)record(mode,run);render(false);if(store.sound)speak(fullAudio(q))
 }
 function next(){if(!run.answered)return;if(run.index===run.ids.length-1){finish();return}run.index++;resetItem();prepare();render()}
-function finish(){screen='result';if(!run.review)record(mode,run);run.index=run.ids.length;save();let missed=run.missed.map(id=>data.find(q=>q.id===id)).filter(Boolean);setScreen('<section class="panel result">'+screenHeader('Great work!','عمل رائع!')+'<div class="celebrate">🌸</div><div class="score">'+run.first+' / '+run.ids.length+'</div>'+note('إجابات صحيحة في المحاولة الأولى دون تلميح.')+completionStatus(mode)+(missed.length?'<h3 dir="rtl">أسئلة تحتاج إلى مزيد من التدريب</h3>'+missed.map(q=>'<div class="review">'+esc(fullAudio(q))+'</div>').join('')+(mode==='mistakes'?'':button('Practise mistakes','مراجعة الأخطاء','retryMissed')):note('عمل رائع! كل تدريب يضيف مهارة جديدة.'))+'<div class="nav">'+button('Play again','إعادة التدريب','restart')+button('Home','الرئيسية','home','primary')+'</div></section>')}
+function finish(){screen='result';if(!run.review)record(mode,run);run.index=run.ids.length;save();let missed=run.missed.map(id=>data.find(q=>q.id===id)).filter(Boolean);setScreen('<section class="panel result">'+screenHeader('Great work!','عمل رائع!')+'<div class="celebrate">🌸</div><div class="score">'+run.first+' / '+run.ids.length+'</div>'+note('إجابات صحيحة في المحاولة الأولى دون تلميح.')+completionStatus(mode)+journeyResultMessage()+(missed.length?'<h3 dir="rtl">أسئلة تحتاج إلى مزيد من التدريب</h3>'+missed.map(q=>'<div class="review">'+esc(fullAudio(q))+'</div>').join('')+(mode==='mistakes'?'':button('Practise mistakes','مراجعة الأخطاء','retryMissed')):note('عمل رائع! كل تدريب يضيف مهارة جديدة.'))+'<div class="nav">'+button('Play again','إعادة التدريب','restart')+button('Continue adventure','متابعة الرحلة','journeyNext','primary')+'</div></section>')}
 const routine=[['I live with','مع من تعيش؟',['my parents','my family','my parents and sisters']],['I wake up at','وقت الاستيقاظ',['6 a.m.','7 a.m.','8 a.m.']],['In the morning, I','نشاط الصباح',['brush my teeth','eat breakfast','get dressed']],['I go to school','طريقة الذهاب إلى المدرسة',['by bus','by car','on foot']],['I help at home by','المساعدة في المنزل',['setting the table','cleaning my room','watering plants']],['In the evening, I like to','نشاط المساء',['read books','watch TV','play games']]];
 function routineText(){return routine.map(([x],i)=>store.writing[i]?.trim()?x+' '+store.writing[i].trim().replace(/[.!?]+$/,'')+'.':'').filter(Boolean).join(' ')}
 function writing(scroll=true){screen='writing';setScreen('<section class="panel">'+screenHeader('My Family Routine','روتين عائلتي')+note('اختيار عبارة لكل جملة أو كتابة إجابة، ثم الاستماع إلى الموضوع كاملًا.')+routine.map(([x,ar,opts],i)=>'<div class="routine-row"><div lang="ar" dir="rtl">'+ar+'</div><label>'+esc(x)+' <input data-write="'+i+'" value="'+esc(store.writing[i]||'')+'" placeholder="…"></label><div class="actions">'+opts.map((v,j)=>button(v,'','routine:'+i+','+j,'word '+(store.writing[i]===v?'correct':''))).join('')+'</div></div>').join('')+'<h3>My paragraph · موضوعي</h3><div class="routine-preview" id="routinePreview">'+esc(routineText())+'</div><div class="nav">'+button('🔊 Read my routine','استماع للموضوع','readWriting','audio')+button('Finish','إنهاء الموضوع','completeWriting','primary',!routine.every((_,i)=>store.writing[i]?.trim()))+'</div></section>',scroll)}
-function achievements(){screen='achievements';setScreen('<section class="panel">'+screenHeader('My achievements','إنجازاتي')+'<div class="progress-links">'+button('My garden & progress','مستواي ومكافآتي','dashboard','secondary')+'</div><div class="achievement-summary"><strong>⭐ '+store.stars+'</strong><span dir="rtl">مجموع النجوم</span></div>'+[...permanent,'writing','daily','listening','mistakes'].map(id=>{let a=store.achievements[id];return '<div class="history-row"><div><strong>'+esc(names(id))+'</strong><small lang="ar" dir="rtl">'+esc(titles[id][1])+(a?.last?' · '+dateLabel(a.last):'')+'</small></div>'+completionStatus(id)+'</div>'}).join('')+(Object.values(store.achievements).some(a=>a.legacy)?note('علامة + تعني أن عدد مرات الإنجاز القديم غير معروف بدقة.'):'')+'<h3>Training history · سجل التدريب</h3>'+store.history.slice().reverse().map(h=>'<div class="history-row"><strong>'+esc(names(h.id))+'</strong><span>'+esc(dateLabel(h.date))+'</span></div>').join('')+'<div class="nav">'+button('Export backup','حفظ نسخة احتياطية','backup')+button('Restore backup','استعادة نسخة احتياطية','restore')+'</div><input hidden type="file" accept=".json,application/json" id="restoreFile"></section>');$('restoreFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||!Number.isFinite(x.stars)||!x.done||!x.runs||!x.achievements||!Array.isArray(x.history))throw Error();if(!confirm('استبدال تقدمك الحالي بهذه النسخة الاحتياطية؟'))return;store=normalize(x);storageReadFailed=false;save();achievements()}catch{toast('الملف غير صالح. يرجى اختيار نسخة احتياطية صحيحة.')}}}
-function dashboard(){screen='dashboard';setScreen('<section class="panel garden-dashboard">'+screenHeader('My garden & progress','حديقتي ومستواي')+gardenCard(store.stars,true)+'<h3 dir="rtl">مستوى القواعد</h3>'+note('النسبة من الإجابات الصحيحة في المحاولة الأولى المسجلة.')+permanent.map(id=>{let a=store.stats[id],pct=a?.total?Math.round(a.first/a.total*100):null;return '<div class="stat"><div><strong>'+esc(names(id))+'</strong><span>'+ (pct===null?'—':pct+'%')+'</span></div><div dir="rtl" lang="ar">'+titles[id][1]+'</div>'+(pct===null?'<small dir="rtl">لا توجد بيانات بعد</small>':'<div class="progress"><span style="width:'+pct+'%"></span></div><small dir="rtl">'+a.total+' محاولة مسجلة</small>')+'</div>'}).join('')+'</section>')}
-app.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(!b||b.disabled)return;let [a,v]=b.dataset.action.split(':');if(a==='home')home();else if(a==='back')backToSection();else if(a==='practice')practice();else if(a==='rules'||a==='learn')rulesCatalog();else if(a==='rule')openRule(v);else if(a==='lesson')lesson(v);else if(a==='begin')start(v);else if(a==='repeat')start(v,true);else if(a==='example'){track('audio','learn',lessonKeys[lessonIndex]);speak(cards8[lessonKeys[lessonIndex]][5][+v][0]);}else if(a==='quiz'){track('answer','learn',lessonKeys[lessonIndex],{correct:+v===cards8[lessonKeys[lessonIndex]][8],attempt_number:quizChoice<0?1:2});quizChoice=+v;if(quizChoice===cards8[lessonKeys[lessonIndex]][8]){store.seenLessons[lessonKeys[lessonIndex]]=true;save()}showLesson(false)}else if(a==='prevLesson'||a==='nextLesson'){lessonIndex+=a==='prevLesson'?-1:1;quizChoice=-1;showLesson()}else if(['daily','mistakes','listening'].includes(a))start(a);else if(a==='achievements')achievements();else if(a==='dashboard')dashboard();else if(a==='writing'){track('activity_start','writing');writing();}else if(a==='routine'){let [i,j]=v.split(',').map(Number);store.writing[i]=routine[i][2][j];save();writing(false)}else if(a==='readWriting')speak(routineText());else if(a==='completeWriting'){if(routine.every((_,i)=>store.writing[i]?.trim())){let text=routineText();if(store.lastWriting!==text){record('writing',{});store.lastWriting=text;store.stars++;save();toast('عمل رائع! تم حفظ موضوعك.')}else toast('موضوعك محفوظ بالفعل.');home()}}else if(a==='backup'){let link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(store)],{type:'application/json'}));link.href=url;link.download='english-bloom-progress.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}else if(a==='restore')$('restoreFile').click();else if(a==='restart')start(mode,true);else if(a==='retryMissed')start(mode,true,[...run.missed]);else if(a==='hear'){let q=current();track('audio',mode,String(q.id));if(!run.answered&&q.choice&&!q.shortCue&&mode!=='listening'&&!category(q)){run.hint=true;track('hint',mode,String(q.id));save()}speak(q.shortCue&&!run.answered?q.prompt:fullAudio(q));}else if(a==='next')next();else if(screen==='play'&&!run.answered){if(a==='pick'){run.choice=+v;submit(current().options[+v]===current().words[0])}else if(a==='check')submit(run.selected.length===current().words.length&&run.selected.every((i,j)=>current().words[i]===current().words[j]));else{if(a==='add'&&!run.selected.includes(+v))run.selected.push(+v);if(a==='remove')run.selected=run.selected.filter(i=>i!==+v);if(a==='undo')run.selected.pop();if(a==='clear')run.selected=[];if(a==='hint'){run.hint=true;track('hint',mode,String(current().id));}run.feedback='';render(false)}}});
+function achievements(){journeyContext=null;screen='achievements';setScreen('<section class="panel">'+screenHeader('My achievements','إنجازاتي')+'<div class="progress-links">'+button('My garden & progress','مستواي ومكافآتي','dashboard','secondary')+button('My badges','أوسمتي','journeyAwards','secondary')+'</div><div class="achievement-summary"><strong>⭐ '+store.stars+'</strong><span dir="rtl">مجموع النجوم</span></div>'+[...permanent,'writing','daily','listening','mistakes'].map(id=>{let a=store.achievements[id];return '<div class="history-row"><div><strong>'+esc(names(id))+'</strong><small lang="ar" dir="rtl">'+esc(titles[id][1])+(a?.last?' · '+dateLabel(a.last):'')+'</small></div>'+completionStatus(id)+'</div>'}).join('')+(Object.values(store.achievements).some(a=>a.legacy)?note('علامة + تعني أن عدد مرات الإنجاز القديم غير معروف بدقة.'):'')+'<h3>Training history · سجل التدريب</h3>'+store.history.slice().reverse().map(h=>'<div class="history-row"><strong>'+esc(names(h.id))+'</strong><span>'+esc(dateLabel(h.date))+'</span></div>').join('')+'<div class="nav">'+button('Export backup','حفظ نسخة احتياطية','backup')+button('Restore backup','استعادة نسخة احتياطية','restore')+'</div><input hidden type="file" accept=".json,application/json" id="restoreFile"></section>');$('restoreFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||!Number.isFinite(x.stars)||!x.done||!x.runs||!x.achievements||!Array.isArray(x.history))throw Error();if(!confirm('استبدال تقدمك الحالي بهذه النسخة الاحتياطية؟'))return;store=normalize(x);storageReadFailed=false;save();achievements()}catch{toast('الملف غير صالح. يرجى اختيار نسخة احتياطية صحيحة.')}}}
+function dashboard(){journeyContext=null;screen='dashboard';setScreen('<section class="panel garden-dashboard">'+screenHeader('My garden & progress','حديقتي ومستواي')+gardenCard(store.stars,true)+'<h3 dir="rtl">مستوى القواعد</h3>'+note('النسبة من الإجابات الصحيحة في المحاولة الأولى المسجلة.')+permanent.map(id=>{let a=store.stats[id],pct=a?.total?Math.round(a.first/a.total*100):null;return '<div class="stat"><div><strong>'+esc(names(id))+'</strong><span>'+ (pct===null?'—':pct+'%')+'</span></div><div dir="rtl" lang="ar">'+titles[id][1]+'</div>'+(pct===null?'<small dir="rtl">لا توجد بيانات بعد</small>':'<div class="progress"><span style="width:'+pct+'%"></span></div><small dir="rtl">'+a.total+' محاولة مسجلة</small>')+'</div>'}).join('')+'</section>')}
+app.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(!b||b.disabled)return;let [a,v]=b.dataset.action.split(':');if(a==='home')home();else if(a==='journeyStage')journeyStageScreen(v);else if(a==='journeyRule')journeyRule(v);else if(a==='journeyNext')journeyAfterResult();else if(a==='journeyAwards')journeyAwardsScreen();else if(a==='back')backToSection();else if(a==='practice')practice();else if(a==='rules'||a==='learn')rulesCatalog();else if(a==='rule')openRule(v);else if(a==='lesson')lesson(v);else if(a==='begin')start(v);else if(a==='repeat')start(v,true);else if(a==='example'){track('audio','learn',lessonKeys[lessonIndex]);speak(cards8[lessonKeys[lessonIndex]][5][+v][0]);}else if(a==='quiz'){track('answer','learn',lessonKeys[lessonIndex],{correct:+v===cards8[lessonKeys[lessonIndex]][8],attempt_number:quizChoice<0?1:2});quizChoice=+v;if(quizChoice===cards8[lessonKeys[lessonIndex]][8]){store.seenLessons[lessonKeys[lessonIndex]]=true;save()}showLesson(false)}else if(a==='prevLesson'||a==='nextLesson'){lessonIndex+=a==='prevLesson'?-1:1;quizChoice=-1;showLesson()}else if(['daily','mistakes','listening'].includes(a))start(a);else if(a==='achievements')achievements();else if(a==='dashboard')dashboard();else if(a==='writing'){track('activity_start','writing');writing();}else if(a==='routine'){let [i,j]=v.split(',').map(Number);store.writing[i]=routine[i][2][j];save();writing(false)}else if(a==='readWriting')speak(routineText());else if(a==='completeWriting'){if(routine.every((_,i)=>store.writing[i]?.trim())){let text=routineText();if(store.lastWriting!==text){record('writing',{});store.lastWriting=text;store.stars++;save();toast('عمل رائع! تم حفظ موضوعك.')}else toast('موضوعك محفوظ بالفعل.');home()}}else if(a==='backup'){let link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(store)],{type:'application/json'}));link.href=url;link.download='english-bloom-progress.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}else if(a==='restore')$('restoreFile').click();else if(a==='restart')start(mode,true);else if(a==='retryMissed')start(mode,true,[...run.missed]);else if(a==='hear'){let q=current();track('audio',mode,String(q.id));if(!run.answered&&q.choice&&!q.shortCue&&mode!=='listening'&&!category(q)){run.hint=true;track('hint',mode,String(q.id));save()}speak(q.shortCue&&!run.answered?q.prompt:fullAudio(q));}else if(a==='next')next();else if(screen==='play'&&!run.answered){if(a==='pick'){run.choice=+v;submit(current().options[+v]===current().words[0])}else if(a==='check')submit(run.selected.length===current().words.length&&run.selected.every((i,j)=>current().words[i]===current().words[j]));else{if(a==='add'&&!run.selected.includes(+v))run.selected.push(+v);if(a==='remove')run.selected=run.selected.filter(i=>i!==+v);if(a==='undo')run.selected.pop();if(a==='clear')run.selected=[];if(a==='hint'){run.hint=true;track('hint',mode,String(current().id));}run.feedback='';render(false)}}});
 app.addEventListener('input',e=>{if(e.target.matches('[data-write]')){store.writing[+e.target.dataset.write]=e.target.value;$('routinePreview').textContent=routineText();app.querySelector('[data-action=completeWriting]').disabled=!routine.every((_,i)=>store.writing[i]?.trim());save()}});
 function dropToken(token,target){if(screen!=='play'||run.answered||!target)return;if(token==='sort'&&target.closest('.sortzone')){target.closest('.sortzone').click()}else if(token.startsWith('add:')&&target.closest('#answer')){let i=+token.split(':')[1];if(!run.selected.includes(i)&&current().words[i]!=null){run.selected.push(i);run.feedback='';render(false)}}}
 app.addEventListener('dragstart',e=>{let d=e.target.closest('[data-drag]');if(d&&!run?.answered){e.dataTransfer.setData('text/plain',d.dataset.drag);e.dataTransfer.effectAllowed='move'}});
